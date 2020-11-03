@@ -108,7 +108,7 @@ Crate a directory stucture for example.com
 
 or simple duplicate an existing structure as starting point.
 
-[![Directory Structure](https://github.com/scrapingless/scrapingless-parser/blob/main/static/directoryStructure.png)]
+![Directory Structure](https://github.com/scrapingless/scrapingless-parser/blob/main/static/directoryStructure.png)
 
 ## 3 URL-FILTER
 The url filter defines what rules to apply to a specific url (using Auto-Parse api) and the name of this set of rules (using by "Direct api")
