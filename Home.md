@@ -1,4 +1,7 @@
-Welcome to the scrapingless-parser wiki!
+# HOW TO
+How to use **scrapingless-parser** and how to **create configuration** for HTML & text data extraction.
+
+Scrapingless-parse use CSS Selector as default HTML data navigator.
 
 ## Table of Contents
 
