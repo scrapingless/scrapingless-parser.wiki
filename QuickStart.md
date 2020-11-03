@@ -160,7 +160,7 @@ The url filter defines what rules to apply to a specific url (using Auto-Parse a
 ## 4. Rule define
 Define the extraction rules you need
 
-[See rules configuration settings](Rules)]
+[See rules configuration settings](Rules)
 
 **Name format**  
 "head/pageTitle" will be converted in a json parent/child
