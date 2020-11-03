@@ -54,8 +54,75 @@ Example:
 ```
 
 ## Multiple field type
+The multiple field type has the same configuration of "basic" but return all node/object found by selector as array
+
+for e.g. 
+```html
+<ul id="demo"><li>A</li><li>B</li><li>C</li><ul>
+```
+
+return [A,B,C]
+
+
+```json
+ {
+        "type": "multiple",
+        "name": "FieldName",
+        "css": {
+            "returnType": "text",            
+            "selectors": ["#demo > li"]
+        },
+        "emptyVal": "if selectors fails assign this value",
+        "transform": [
+    
+        ]
+}
+```
 
 ## Multiple by Tag field type
+The type "multipleByTag" search in all nodes/object of selection and filter if an attribute exist with exceptions.  
+Extract data as KEY/VALUE subfield
+
+Has the same fields of "basic" plus
+
+- **css**:
+  - _attributeTag_: define the "VALUE" where extract value (content")
+  - _attributeTagKeys_: define valid "KEY" to find (name,property)
+  - _returnType_: must be "attribute"
+  - _exclude_: list of invalid keys (exclude if name="description")
+
+```html
+<meta name="title" content="Scrapingless">
+<meta charset="utf-8">
+```
+result
+```json
+{
+  "meta: {
+     "title": "Scrapingless",
+     "charset": "utf-8"
+   }
+}
+```
+
+For e.g "search in all 'meta' nodes the 'content' attribute where attribute ='name' or 'property' excludes some property keys
+
+```json
+{
+   "name": "meta",            
+    "type" : "multipleByTag",           
+    "css":{
+        "selectors": ["meta"],
+        "returnType" : "attribute",
+        "attributeTag" : "content",
+        "attributeTagKeys" : ["name","property"],
+        "exclude": ["keywords","description","base"]
+    },
+    "transform" : [  
+    ]
+
+}
+```
 
 ## Multiple by key/val field t
 
