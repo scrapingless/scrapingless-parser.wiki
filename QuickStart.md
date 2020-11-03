@@ -6,6 +6,7 @@
 - [Start docker](#1-start-scrapingless-parser-docker)
 - [Directory Structure](#2-directory-structure)
 - [URL-FILTER](#3-URL-FILTER)
+- [Rule Define](#4-rule-define)
 
 ## 1. Start scrapingless-parser docker
 
@@ -111,3 +112,156 @@ or simple duplicate an existing structure as starting point.
 
 ## 3 URL-FILTER
 The url filter defines what rules to apply to a specific url (using Auto-Parse api) and the name of this set of rules (using by "Direct api")
+
+- **urls**: (contains all configurations)
+- **regexes**: list of regex that match a url (for auto-parse api). First rule find win.
+- **pipes**: list of all "pipes" applicables to this domain/url match
+- **default**: if true and there are 2 or more pipes "auto parse api" use this rule.
+- **name**: the name of this pipe (used by direct API)
+- **version**: the version of this pipe (used by direct API)
+- **rules**: list of extraction rules to execute sequentially
+ - **format**: directory/ruleFile (without .json extention)
+
+
+
+```json
+{
+    "urls": [
+        {            
+            "regexes": [
+                "example.com/products/(.*)$","example.com/productsNew/(.*)$",
+            ],
+            "pipes": [
+                {
+                    "version" : 2,
+                    "name": "bookDemo",
+                    "default": true,                    
+                    "rules": [
+                        "_commons/headBase",
+                        "_commons/metaTagBasic",                       
+                        "amazon.com/bookDemo"
+                    ]
+                },
+                {
+                    "version" : 1,
+                    "name": "bookDemo",
+                    "default": false,                    
+                    "rules": [
+                        "_commons/headBase",                      
+                        "amazon.com/bookDemoOld"
+                    ]
+                }
+            ]
+        }
+    ]
+}
+```
+
+## 4. Rule define
+Define the extraction rules you need
+
+[See rules configuration settings](Rules)]
+
+**Name format**  
+"head/pageTitle" will be converted in a json parent/child
+
+```json
+{
+ "head":{
+  "pageTitle": "..."
+  }
+}
+```
+
+Example rule:
+
+
+```json
+{
+    "data": [
+        {
+            "name": "head/pageTitle",
+            "type" : "basic",            
+            "css":{
+                "selectors": ["title"],
+                "returnType" : "text"
+            },
+            "transform" : [                
+                {
+                    "rule": "split",
+                    "splitSeparator": ",",
+                    "index": 1,
+                    "onerror": {
+                        "customVal": "99",
+                        "type": "customVal"
+                    },
+                    "type": "getSingleIndex"
+                },
+                {
+                    "rule" : "trim",
+                    "type" : "both"
+                }
+                
+            ]
+        },
+        {
+            "name": "head/description",
+            "type" : "basic",            
+            "css":{
+                "selectors": ["meta[name=\"description\"]"],
+                "returnType" : "attribute",
+                "attributeTag" : "content"
+            },
+            "transform" : [
+               
+                {
+                    "rule" : "trim",
+                    "type" : "both"
+                }
+            ]
+        },
+        {
+            "name": "head/canonical",
+            "type" : "basic",            
+            "css":{
+                "selectors": ["link[rel=\"canonical\"]"],
+                "returnType" : "attribute",
+                "attributeTag" : "href"
+            },
+            "transform" : [
+               
+                {
+                    "rule" : "trim",
+                    "type" : "both"
+                }
+            ]
+        },
+        {
+            "name": "head/keywords",
+            "type" : "basic",
+            "css":{
+                "selectors": ["meta[name=\"Keywords\"]","meta[name=\"keywords\"]"],
+                "returnType" : "attribute",
+                "attributeTag" : "content"
+            },
+            "transform" : [                
+                {
+                    "rule" : "trim",
+                    "type" : "both",
+                    "onerror": {
+                        "type": "emptyArray"
+                    }
+                },
+                {
+                    "rule": "split",
+                    "splitSeparator": ",",                   
+                    "onerror": {
+                        "type": "emptyArray"
+                    }
+                }
+            ]
+        
+        }
+    ]
+}
+```
