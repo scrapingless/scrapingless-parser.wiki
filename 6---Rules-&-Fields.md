@@ -7,6 +7,8 @@ In /data/example.com create a json file for e.g. productDemo.json
 - [Basic field type](#basic-field-type)
 - [Multiple field type](#Multiple-field-type)
 - [Multiple by Tag field type](#multiple-by-tag-field-type)
+- [Multiple by key/value field](#multiple-by-keyvalue-field)
+- [SubField type](#SubField-type)
 
 ## Basic field type
 The basic type define a simple field 
@@ -132,7 +134,7 @@ For e.g "search in all 'meta' nodes the 'content' attribute where attribute ='na
 }
 ```
 
-## Multiple by key/val field
+## Multiple by key/value field
 For each nodes found generate a key/value fields using a child selector.
 
 Has the same fields of "basic" type plus
@@ -163,7 +165,7 @@ Result
 {
   "book":{
     "details":{
-      "category": finction,
+      "category": "finction",
       "name": "demo"
     }
   }
@@ -190,5 +192,52 @@ Configuration example:
 }
 ```
 
-## SubField field type
+## SubField type
+For each nodes found by selector define a custom child node using "basic type" params
 
+Example:  
+For each tag "h2" create a child "txt" and "class"
+```json
+{
+ "h2":{
+   "txt": "text",
+   "class": "myclass"
+  }
+}
+
+```
+
+Configuration example:
+```json
+{
+        "info" : "forEach H2 tag get childs 'fieldName.txt' and 'fieldName.class' ",
+        "name" : "h2",
+        "type": "subFields",
+         "css": {
+            "returnType": "text",
+            "attributeTag": "",
+            "selectors": ["h2"]
+        },
+        "fields": [{
+                "name": "txt",
+                "staticVal" : "",
+                "css": {
+                    "returnType": "text",
+                    "attributeTag": ""
+                },
+                "emptyVal": "if selectors fails assign this value",
+                "transform": []
+            },
+            {
+                "name": "class",
+                "staticVal" : "",
+                "css": {
+                    "returnType": "attribute",
+                    "attributeTag": "class"
+                },
+                "emptyVal": "if selectors fails assign this value",
+                "transform": []
+            }
+        ]
+}
+```
