@@ -13,7 +13,8 @@
 ```bash  
 docker run -d -p 8080:3000 -v /my/own/data:/data scrapingless/scrapingless-parser:latest
 ```
-To load all your configuration mount over /data your local directory (/my/own/data).
+To load all your configuration mount over /data your local directory (/my/own/data).  
+[Got to Directory Structure](#2-directory-structure)
 
 ## 2 Execute a data extraction (Example using javascript + axios)
 
@@ -95,23 +96,29 @@ Example output
 
 ## 2 Directory Structure
 
-Crate a directory stucture for example.com
+How to create a directory structure for example.com
 
 - **/data**
-  - /data/**amazon.com**  (*mandatory)(The name of directory **MUST** be equal to site domain without www or subdomains)
-    - /data/example.com/**url-filter.json**  (*mandatory)(the url-filter.json define a "pipe" for this domain which contains rules to apply by specific sets of  url)
-    - /data/example.com/**exampleProduct.json**  (*mandatory)(in example.com create all json files  that contains specific rules to extract)
-    - /data/example.com/**templates** (*mandatory) (directory for fields and transformation templates)
-    - /data/example.com/templates/**fields.json** (define field templates)
-    - /data/example.com/templates/**transform.json** (define data transformation templates)
-  - /data/**_commons**/headBase.json (you can also define some rules outside the domain directory for e.g. into _commons directory)
+  - /**example.com/**  _(*mandatory)(The name of directory **MUST** be equal to site domain without www or subdomains)_
+    - /**url-filter.json**  
+      - _(*mandatory)(the url-filter.json define a "pipe" for this domain which contains rules to apply by specific sets of  url)_
+    - /**exampleProduct.json**  
+      - _(*mandatory)(in example.com create all json files  that contains specific rules to extract)_
+    - /**templates** (*mandatory) 
+      - _(directory for fields and transformation templates)_
+    - **/templates/fields.json** 
+      - _(define field templates)_
+    - **/templates/transform.json** 
+      - _(define data transformation templates)_
+  - **/data/_commons**/headBase.json 
+      - _(you can also define some rules outside the domain directory for e.g. into _commons directory)_
 
-or simple duplicate an existing structure as starting point.
+or simple duplicate an existing structure as starting point (view code/data).
 
 ![Directory Structure](https://github.com/scrapingless/scrapingless-parser/blob/main/static/directoryStructure.png)
 
 ## 3 URL-FILTER
-The url filter defines what rules to apply to a specific url (using Auto-Parse api) and the name of this set of rules (using by "Direct api")
+The url filter defines what rules to apply to a specific url (using Auto-Parse api) and the name of this set of rules (used by "Direct api")
 
 - **urls**: (contains all configurations)
 - **regexes**: list of regex that match a url (for auto-parse api). First rule find win.
@@ -160,7 +167,7 @@ The url filter defines what rules to apply to a specific url (using Auto-Parse a
 ## 4. Rule define
 Define the extraction rules you need
 
-[See rules configuration settings](Rules)
+[See rules configuration settings](https://github.com/scrapingless/scrapingless-parser/wiki/6---Rules-&-Fields)
 
 **Name format**  
 "head/pageTitle" will be converted in a json parent/child
