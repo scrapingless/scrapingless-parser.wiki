@@ -1,5 +1,5 @@
 # How to define a Field to extract and transform data
-In /data/domain.com create a json file for e.g. productDemo.json (productDemo will be the rule names used in url-filter.json "pipes")
+In **/data/domain.com** create a json file for e.g. **productDemo.json** (productDemo will be the rule names used in **url-filter.json** _"pipes"_)
 
 There are some kind of fields definition described below.
 
