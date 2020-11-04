@@ -1,5 +1,7 @@
 # How to define a Field to extract and transform data
-In /data/example.com create a json file for e.g. productDemo.json
+In /data/domain.com create a json file for e.g. productDemo.json (productDemo will be the rule names used in url-filter.json "pipes")
+
+There are some kind of fields definition described below.
 
 ## Table of Contents
 
@@ -210,7 +212,6 @@ For each tag "h2" create a child "txt" and "class"
 Configuration example:
 ```json
 {
-        "info" : "forEach H2 tag get childs 'fieldName.txt' and 'fieldName.class' ",
         "name" : "h2",
         "type": "subFields",
          "css": {
@@ -220,7 +221,6 @@ Configuration example:
         },
         "fields": [{
                 "name": "txt",
-                "staticVal" : "",
                 "css": {
                     "returnType": "text",
                     "attributeTag": ""
@@ -230,7 +230,6 @@ Configuration example:
             },
             {
                 "name": "class",
-                "staticVal" : "",
                 "css": {
                     "returnType": "attribute",
                     "attributeTag": "class"
