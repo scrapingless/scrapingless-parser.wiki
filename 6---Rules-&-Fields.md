@@ -1,9 +1,17 @@
 # How to define a Field to extract and transform data
 In /data/example.com create a json file for e.g. productDemo.json
 
+## Table of Contents
+
+- [Table of Contents](#table-of-contents)
+- [Basic field type](#basic-field-type)
+- [Multiple field type](#Multiple-field-type)
+- [Multiple by Tag field type](#multiple-by-tag-field-type)
+
 ## Basic field type
 The basic type define a simple field 
 
+### Params:
 **type**  
 'basic' 
 
@@ -54,7 +62,7 @@ Example:
 ```
 
 ## Multiple field type
-The multiple field type has the same configuration of "basic" but return all node/object found by selector as array
+The multiple field type has the same params of "basic type" but return all node/object found as array
 
 for e.g. 
 ```html
@@ -81,14 +89,14 @@ return [A,B,C]
 
 ## Multiple by Tag field type
 The type "multipleByTag" search in all nodes/object of selection and filter if an attribute exist with exceptions.  
-Extract data as KEY/VALUE subfield
+Extract data as KEY/VALUE (sub-fields).
 
-Has the same fields of "basic" plus
+Has the same fields of "basic" type plus
 
 - **css**:
-  - _attributeTag_: define the "VALUE" where extract value (content")
+  - _attributeTag_: define the "tag name" where is the value to extract (content)
   - _attributeTagKeys_: define valid "KEY" to find (name,property)
-  - _returnType_: must be "attribute"
+  - _returnType_: **must be** "attribute"
   - _exclude_: list of invalid keys (exclude if name="description")
 
 ```html
@@ -105,7 +113,7 @@ result
 }
 ```
 
-For e.g "search in all 'meta' nodes the 'content' attribute where attribute ='name' or 'property' excludes some property keys
+For e.g "search in all 'meta' nodes the 'content' attribute where attribute ='name' or 'property' excluding some property keys
 
 ```json
 {
@@ -124,7 +132,63 @@ For e.g "search in all 'meta' nodes the 'content' attribute where attribute ='na
 }
 ```
 
-## Multiple by key/val field t
+## Multiple by key/val field
+For each nodes found generate a key/value fields using a child selector.
+
+Has the same fields of "basic" type plus
+
+- **css**:
+  - _keySelector_: the selector that define **key** if key/value for all child nodes
+  - _valueSelector_: the selector that define **value** if key/value for all child nodes
+  - _removeKeySpaces_: if true trim spaces to key ( " mykey " => "mykey")
+
+
+Html Example:
+```
+<div id="detailBullets_feature_div">
+ <ul>
+   <li>
+     <span>category<span>
+     <span>fiction<span>
+   <li>
+   <li>
+     <span>name<span>
+     <span>demo<span>
+   <li>
+ </ul>
+</div>
+```
+Result
+```json
+{
+  "book":{
+    "details":{
+      "category": finction,
+      "name": "demo"
+    }
+  }
+}
+
+```
+
+Configuration example:
+```json
+{
+        "type": "multipleKeyVal",
+        "name": "book/details",
+        "css": {
+            "returnType": "text",            
+            "selectors": ["#detailBullets_feature_div > ul > li"],
+            "keySelector" : "span > span:nth-child(1)",
+            "valueSelector" : "span > span:nth-child(2)",
+            "removeKeySpaces" : true
+        },
+        "emptyVal": "",
+        "transform": [
+       
+        ]
+}
+```
 
 ## SubField field type
 
