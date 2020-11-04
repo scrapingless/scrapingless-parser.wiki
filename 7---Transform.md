@@ -88,19 +88,40 @@ Configuration example:
 ```
 
 ## Case-Lower-Upper
+Convert string to Upper/Lower case or capitalize
 
 ### Parameters
+- **type**:
+  - upper
+  - lower
+  - capitalize
 
 Configuration example:
 ```json
+"caseLowerUpper": {
+  "type": "upper"
+}
 ```
 
 ## Checker
+Check the field value type and if check fails apply [On-Error](#On-Error)
 
 ### Parameters
+- **type**: 
+  - double
+  - bool
+  - date
+  - empty
 
 Configuration example:
 ```json
+"checker":{
+    "type": "empty",
+    "onerror": {
+      "customVal": "dummy",
+      "type": "customVal"
+    }
+}
 ```
 
 ## DateConvert
