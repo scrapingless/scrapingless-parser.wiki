@@ -21,7 +21,7 @@ There are some kind of transformation described below.
 ## Table of Contents
 - [Table of Contents](#table-of-contents)
 - [Append-Prepend](#Append-Prepend)
-- [Boolean Invert](#Boolean Invert)
+- [Boolean-Invert](#Boolean-Invert)
 - [Calc](#Calc)
 - [Case-Lower-Upper](#ase-Lower-Upper)
 - [Checker](#Checker)
@@ -36,15 +36,133 @@ There are some kind of transformation described below.
 
 
 ## Append-Prepend
-## Boolean Invert
+Append/prepend a value to a field value.
+
+### Parameters
+- type: "append" or "prepend"
+- valueType: 
+  - **static**: append/prepend static value (from "value" param)
+  - **fromField**: append/prepend the of of an other field (from "value" param)
+  - **value**: custom value or fieldName
+
+Configuration example:
+```json
+"appendPrepend" :{
+    "type" : "append",
+    "valueType": "static",
+    "value" : "demo"
+  }
+```
+
+## Boolean-Invert
+If field type is boolean this rule invert the value
+
+### Parameters
+No param needed
+
+Configuration example:
+```json
+"boolInvert":{
+
+}
+```
+
 ## Calc
+If field value is a number it's possible to apply some kind of calculation.
+
+### Parameters
+- **argumentType**:
+  - static: apply calculation using argument param (value +-*/ argument)
+  - fromField: apply calculation using value of an other field (value +-*/ fieldX)
+- **operator**: + - * /
+- **argument**: custom number to apply calculation
+- **fieldName**: field name to apply calculation
+
+Configuration example:
+```json
+"calc":{
+    "argumentType" : "static",
+    "operator" : "*",
+    "argument" : 5
+}
+```
+
 ## Case-Lower-Upper
+
+### Parameters
+
+Configuration example:
+```json
+```
+
 ## Checker
+
+### Parameters
+
+Configuration example:
+```json
+```
+
 ## DateConvert
+
+### Parameters
+
+Configuration example:
+```json
+```
+
 ## If-Rule
+
+### Parameters
+
+Configuration example:
+```json
+```
+
 ## PercentConvert
+
+### Parameters
+
+Configuration example:
+```json
+```
+
 ## Regex-Replace
+
+### Parameters
+
+Configuration example:
+```json
+```
+
 ## Split
+
+### Parameters
+
+Configuration example:
+```json
+```
+
 ## To-Array
+
+### Parameters
+
+Configuration example:
+```json
+```
+
 ## Trim
+
+### Parameters
+
+Configuration example:
+```json
+```
+
 ## On-Error
+
+### Parameters
+
+Configuration example:
+```json
+```
