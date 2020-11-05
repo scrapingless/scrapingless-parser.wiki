@@ -29,7 +29,7 @@ There are some kind of transformation described below.
 - [If-Rule](#If-Rule)
 - [Percent-Convert](#Percent-Convert)
 - [Regex-Replace](#Regex-Replace)
-- [Split](#Split)
+- [Split or to array](#Split-or-to-array)
 - [To-Array](#To-Array)
 - [Trim](#Trim)
 - [On-Error](#On-Error)
@@ -252,12 +252,41 @@ Configuration example:
 }
 ```
 
-## Split
+## Split or to array
+Split value and returns/merge values founds
+
 
 ### Parameters
+- **type**: 
+  - toArray: split and return an array
+  - getSingleIndex: split and return specific index of array
+  - joinMultipleIndexes: split and return some values and merge them
+- **index**: the index to extract if type=getSingleIndex
+- **multipleIndex**: the list of indexes to to extract if type=joinMultipleIndexes
+- **joinSeparator**: the separator used to merge values if type=joinMultipleIndexes
 
 Configuration example:
 ```json
+{
+"splitOrToArray":{
+   "example":"A|B|C > return [A,B,C]",
+   "splitSeparator":"|",
+   "type":"toArray"
+},
+"splitOrToArray":{
+   "example":"A|B|C > return C",
+   "splitSeparator":"|",
+   "type":"getSingleIndex", 
+   "index": 3  
+},
+"splitOrToArray":{
+   "example":"A|B|C|D|E > return A-C",
+   "splitSeparator":"|",
+   "type":"joinMultipleIndexes",
+   "multipleIndex":[1,3],
+   "joinSeparator": "-"
+}
+}
 ```
 
 ## To-Array
