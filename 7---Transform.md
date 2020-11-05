@@ -1,6 +1,8 @@
 # Data Transformation
 "Trasformation rules" are applied to each field that has a trasformation (**transform array param**) rules defined.
 
+[see also templates definition](https://github.com/scrapingless/scrapingless-parser/wiki/8---Templates)
+
 ```json
 {
    "transform":[
