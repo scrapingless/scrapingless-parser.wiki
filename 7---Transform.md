@@ -185,19 +185,71 @@ Configuration example:
 ```
 
 ## PercentConvert
+Perform percent calculation => **(field value*100)/maxValue**
 
 ### Parameters
+- **maxValue**
+- **appendPercentSimbol**: true/false
+
+Example:  
+If field value equal 33 (33*100)/50 = 66%
 
 Configuration example:
 ```json
+"percentConvert":{
+    "maxValue": 50,
+    "appendPercentSimbol": true
+}
 ```
 
 ## Regex-Replace
+Apply a regex/replace or a regex extraction
 
 ### Parameters
+- **regexRule**: regex
+- **type**: the type of action
+  - match: extract from a field all "char" that match regexRule
+  - replace: replace all values
+  - matchByIndex: like "match" but return only specific index of the found values
+  - replaceByField: like replace but replace the value using the value of an other field
+- **matchJoinerSeparator**: append a separator in each value found (For e.g apply "\\a+\/gi" to 'Banana' with separator=| return a|a|a",
+- **matchIndex**: array of indexes used to extract specific positions of values found
+- **replaceVal**: the custom value to replace
+- **fieldName**: the field name used to replace the value found
+
 
 Configuration example:
 ```json
+"regexReplace":{
+   "example":"'Banana' > return a|a|a",
+   "rule":"regexReplace",
+   "regexRule":"\\d+\/gi",
+   "type":"match",
+   "matchJoinerSeparator":"|"
+},
+"regexReplace":{
+   "example":"'Banana fruit apple cream' > return 'Banana and cream'",
+   "rule":"regexReplace",
+   "regexRule":"\\S*a+\\S*/gi",
+   "type":"matchByIndex",
+   "matchJoinerSeparator":" and ",
+   "matchIndex":[0,2]
+},
+"regexReplace":{
+   "example":"'Banana' > return Binini",
+   "rule":"regexReplace",
+   "regexRule":"\\d+\/gi",
+   "type":"replace",
+   "replaceVal":"i"
+},
+"regexReplace":{
+   "example":"'Banana' > return Boknoknok (assuming FieldName = ok)",
+   "rule":"replaceByField",
+   "regexRule":"\\d+\/gi",
+   "type":"replace",
+   "replaceVal":"i",
+   "fieldName":"FieldName"
+}
 ```
 
 ## Split
