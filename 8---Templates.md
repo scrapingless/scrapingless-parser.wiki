@@ -1,4 +1,10 @@
 # Templates
+- [Table of Contents](#table-of-contents)
+- [Description](#Description)
+- [Field templates](#Field-templates)
+- [Transformation templates](#Transformation-templates)
+
+## Description
 To simplify the definition of configuration and write less it's possible to use **templates**.  
 Templates are defined per domain.
 
@@ -80,3 +86,43 @@ A complete rule **without** template look like that:
 ```
 
 ## Transformation templates
+Transformation template works like fields templates 
+- A transformation template must have a name (for e.g "removeReturn") 
+- A transformation template can be used by a field definition or by a field template definition
+
+[see transformation documentation](https://github.com/scrapingless/scrapingless-parser/wiki/7---Transform)
+
+```json
+{
+    "removeReturn": {
+      "rule": "regexReplace",
+      "regexRules": ["\\\n+/gi"],
+      "type": "replace",
+      "replaceVal": "",
+      "onerror": {
+        "customVal": "",
+        "type": "customVal"
+      }
+    }
+}
+```
+
+Usage in a field definition example
+```json
+{
+ 
+  "data": [
+    {
+      "name": "book/title",
+      "selectors": ["#productTitle"],
+      "type": "basic",       
+        "css": {
+          "returnType": "text"
+        },
+        "emptyVal": "",
+        "transform": [
+          "removeReturn"        
+        ]      
+    }
+}
+```
