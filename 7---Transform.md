@@ -125,19 +125,63 @@ Configuration example:
 ```
 
 ## DateConvert
+Convert a date to a formatted date.
 
 ### Parameters
+- **toFormat**: date format like "yyyy/mm/gg"
 
 Configuration example:
 ```json
+"dateConvert":{
+    "toFormat": "yyyy/mm/gg",    
+    "onerror": {
+      "customVal": "",
+      "type": "customVal"
+    }
+}
 ```
 
 ## If-Rule
+If value match a condition apply a change. 
 
 ### Parameters
+- **checkType**: the type of check to perform
+  - _customVal_: if field value match a custom value
+  - _fieldValue_: if field value match an other field value
+- **caseInsensitive**: (true/false) if perform the match with case insensitive
+- **type**: the condition type to apply
+  - equal
+  - notEqual
+  - startWith
+  - endsWith 
+  - contains
+  - notContains
+  - emptyOrNull
+  - notEmpty
+  - enabledValues
+- **checkCustomValues**: array of valid values (used if type = enabledValues) 
+- **applyType**: the kind of value to apply if condition match
+  - customVal
+  - multipleValues
+  - fieldValue
+- **applyCustomVal**: if applyType=customVal and condition match apply this value
+- **applyCustomValues**: (array of values) if applyType=multipleValues and condition match apply this values
+- **fieldName**: if applyType=fieldValue and condition match apply the value of on other field
+
+Example:
+Value="this wiki is about scrapingLess api parser".  
+This transformation check if value contains "scrapingless" (case insensitive) and if match return "I love scrapingless".
 
 Configuration example:
 ```json
+"ifRule": {
+    "checkType": "customVal",
+    "checkCustomVal" : "scrapingless",
+    "type" : "contains",
+    "caseInsensitive" : false,
+    "applyType" : "customVal",
+    "applyCustomVal" :"I love scrapingless" 
+}
 ```
 
 ## PercentConvert
