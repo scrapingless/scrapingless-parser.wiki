@@ -3,6 +3,8 @@ In **/data/domain.com** create a json file for e.g. **productDemo.json** (produc
 
 There are some kind of fields definition described below.
 
+[see also templates definition](https://github.com/scrapingless/scrapingless-parser/wiki/8---Templates)
+
 ## Table of Contents
 
 - [Table of Contents](#table-of-contents)
