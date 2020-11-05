@@ -29,8 +29,7 @@ There are some kind of transformation described below.
 - [If-Rule](#If-Rule)
 - [Percent-Convert](#Percent-Convert)
 - [Regex-Replace](#Regex-Replace)
-- [Split or to array](#Split-or-to-array)
-- [To-Array](#To-Array)
+- [Split and convert to array](#Split-and-convert-to-array)
 - [Trim](#Trim)
 - [On-Error](#On-Error)
 
@@ -252,7 +251,7 @@ Configuration example:
 }
 ```
 
-## Split or to array
+## Split and convert to array
 Split value and returns/merge values founds
 
 
@@ -288,27 +287,45 @@ Configuration example:
 }
 }
 ```
-
-## To-Array
-
-### Parameters
-
-Configuration example:
-```json
-```
-
 ## Trim
+Trim blank values left and right
 
 ### Parameters
+- **type**:
+  - both: trim left side and right side
+  - left: trim left side
+  - right: trim right side
+
 
 Configuration example:
 ```json
 ```
 
 ## On-Error
+On error is **special rule** and it's applicable to all "transformation rules" when the transformation fail.
 
 ### Parameters
+- **type**: the type of action to perform if a rule fails
+  - empty: return empty value=""
+  - zero: return the zero value=0
+  - original: return the original value before transformation
+  - skip: return the original value before transformation
+  - customVal: return a custom value defined in "customVal"
+  - emptyArray: return empty array=[]
+- **customVal**: the value to returns if type = customVal
+
+Example:
+This transformation fails because try to match indexes 4 and 5 that not exists.
 
 Configuration example:
 ```json
+"splitOrToArrayt": {
+    "example": "A|B|C > return A",
+    "rule": "split",    
+    "type": "joinMultipleIndexes",
+    "multipleIndex": [4,5],
+    "onerror": {
+      "customVal": "__error__",
+      "type": "customVal"
+    }
 ```
