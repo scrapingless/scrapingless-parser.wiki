@@ -10,8 +10,8 @@
 To run a simple test of your data you can use tools like [postman](https://www.postman.com) or use **TEST API**.  
 **TEST API** load the HTML of any url and perform an extraction rule (doesn't use this as your production html loader).
 
-> **/test/parse/auto?url=scrapingUrl**   (see automatic parse API)
-> **/test/parse/direct?url=scrapingUrl&ruleName=myrule&version=1.0**  (see direct API) 
+> **/test/parse/auto?url=scrapingUrl** (see automatic parse API)  
+> **/test/parse/direct?url=scrapingUrl&ruleName=myrule&version=1.0** (see direct API)   
 > Method: HTTP GET or POST
 
 It's equal to "Automatic" and "Direct" parse but **not require to send HTML or TEXT as body text/plain** to the router handler.  
