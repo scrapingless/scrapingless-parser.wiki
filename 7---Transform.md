@@ -33,6 +33,7 @@ There are some kind of transformation described below.
 - [Regex-Replace](#Regex-Replace)
 - [Split and convert to array](#Split-and-convert-to-array)
 - [Trim](#Trim)
+- [SubString](#SubString)
 - [On-Error](#On-Error)
 
 
@@ -301,6 +302,35 @@ Trim blank values left and right
 
 Configuration example:
 ```json
+```
+
+
+## SubString
+Perform a subString search
+
+### Parameters
+- findString: the string to search
+- getType: 
+  - **after**: return the portion of the string "after" first found value
+  - **before**: return the portion of the string "before" first found value
+  - **beforeFromEnd**: return the portion of the string "before" last found value
+  - **afterFromEnd**: return the portion of the string "after" last found value
+
+> Example: "{"totalEnrollmentCount":10000},{"id":123}
+> Return: 10000
+
+Configuration example:
+```json
+{
+"rule": "subString",
+"findString": "totalEnrollmentCount\":",
+"getType": "after"
+},
+{
+"rule": "subString",
+"findString": "}",
+"getType": "before"
+},
 ```
 
 ## On-Error
